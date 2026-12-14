@@ -10,23 +10,23 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.89"
 
-# DEV PATCH (remove before tag; CLAUDE.md 4b): the 0.7.0 contracts, the rpc head, the module person and the base kinds of fs-kernel-types
+# DEV PATCH (remove before tag; CLAUDE.md 4b): the 0.7.0 contracts (heads of next/0.7.0 on 2026-12-14), the rpc head, the module person and the base kinds of fs-kernel-types
 # (CreativeWork, MV-2; fs-kernel-types main 8f25e487, 0.1.12 not tagged yet) are not released, so they come by git rev.
 [patch.freesynergy]
 fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
 fs-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
-fs-kernel-actor-kinds = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-fixture-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-module = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-person-directory = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e80b8b1ce446cea4ccc481cb44329e99185fec6e" }
+fs-kernel-actor-kinds = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-fixture-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-module = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-person-directory = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "93d2b6bf6948c9a48cc7fa58151aa55642ba9b85" }
 fs-kernel-rights = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
 fs-kernel-service-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
 fs-kernel-service-shell = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
 fs-rpc = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
 fs-trusted-path = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "59e404422e10de44acea6d04ebd238cc708f6a69" }
-fs-person = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1" }
-fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1" }
+fs-person = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "c74511d9c9c9aefdc9df777070ed3b42652badf7" }
+fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "c74511d9c9c9aefdc9df777070ed3b42652badf7" }

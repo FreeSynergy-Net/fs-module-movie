@@ -694,7 +694,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-actor-kinds"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "fs-kernel-decision",
  "fs-kernel-registry",
@@ -705,7 +705,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -714,7 +714,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-fixture-kit"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "async-trait",
 ]
@@ -722,7 +722,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -731,7 +731,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-interfaces"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "capnp",
  "fs-kernel-decision",
@@ -744,7 +744,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-module"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -760,7 +760,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-person-directory"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 dependencies = [
  "async-trait",
  "capnp",
@@ -774,7 +774,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e80b8b1ce446cea4ccc481cb44329e99185fec6e#e80b8b1ce446cea4ccc481cb44329e99185fec6e"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=93d2b6bf6948c9a48cc7fa58151aa55642ba9b85#93d2b6bf6948c9a48cc7fa58151aa55642ba9b85"
 
 [[package]]
 name = "fs-kernel-rights"
@@ -915,7 +915,7 @@ dependencies = [
 [[package]]
 name = "fs-person"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1#cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=c74511d9c9c9aefdc9df777070ed3b42652badf7#c74511d9c9c9aefdc9df777070ed3b42652badf7"
 dependencies = [
  "async-trait",
  "capnp",
@@ -932,7 +932,7 @@ dependencies = [
 [[package]]
 name = "fs-person-ai"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1#cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=c74511d9c9c9aefdc9df777070ed3b42652badf7#c74511d9c9c9aefdc9df777070ed3b42652badf7"
 dependencies = [
  "async-trait",
  "fs-objects",
@@ -944,7 +944,7 @@ dependencies = [
 [[package]]
 name = "fs-person-service"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1#cf9107cd8e277d39f9ebacb8cba8c5c95f7dbaa1"
+source = "git+https://github.com/FreeSynergy-Net/fs-module-person?rev=c74511d9c9c9aefdc9df777070ed3b42652badf7#c74511d9c9c9aefdc9df777070ed3b42652badf7"
 dependencies = [
  "capnp",
  "capnp-rpc",
