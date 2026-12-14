@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.Movie</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>Movie</name>
+  <summary>FreeSynergy module movie: movies and their credits as a service (read only)</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>Movies (a kind of creative work) and their credits. A credit refers to a person by reference; the module never holds a name or any other data of a person. Working version, only lightly tested, may change.</p>
+  </description>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-movie</url>
+  <custom>
+    <value key="fs:provides">movie@0.0.1</value>
+    <value key="fs:needs">person@~0.7.0</value>
+  </custom>
+  <releases>
+    <release version="0.0.1"/>
+  </releases>
+</component>

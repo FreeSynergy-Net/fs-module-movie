@@ -1,0 +1,13 @@
+# The roles a credit may name. Data, not code: a new role is a new entry here (and its words in texts/), no code changes.
+# `standard` is the schema.org property the role maps to.
+[[role]]
+key = "director"
+standard = "https://schema.org/director"
+
+[[role]]
+key = "actor"
+standard = "https://schema.org/actor"
+
+[[role]]
+key = "writer"
+standard = "https://schema.org/author"

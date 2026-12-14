@@ -1,0 +1,52 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Movie",
+    "map": {
+      "items": "Movie",
+      "label": "name",
+      "columns": [
+        "datePublished",
+        "duration"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "description": "text",
+      "datePublished": "number",
+      "duration": "text"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Movie",
+    "map": {
+      "item": "Movie",
+      "label": "name",
+      "summary": "description",
+      "fields": [
+        "datePublished",
+        "duration",
+        "genre",
+        "director",
+        "author",
+        "actor"
+      ],
+      "actions": [
+        "movie.open"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "description": "text",
+      "datePublished": "number",
+      "duration": "text",
+      "genre": "text",
+      "director": "text",
+      "author": "text",
+      "actor": "text"
+    }
+  }
+]

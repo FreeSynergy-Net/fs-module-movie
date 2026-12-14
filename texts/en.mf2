@@ -1,0 +1,20 @@
+# Words of the movie module (Unicode MessageFormat 2). One entry per label of catalog/commands.json and per field of catalog/forms.json
+# (the names are the schema.org properties). Source of truth; `fs-release pack-texts` packs it.
+movie = Movie
+movie.name = Title
+movie.description = Synopsis
+movie.date-published = Year
+movie.duration = Runtime
+movie.genre = Genre
+movie.director = Director
+movie.author = Writer
+movie.actor = Actor
+movie.cmd.list = List movies
+movie.cmd.get = Look up movie
+movie.cmd.open = Open movie with credits
+movie.param.id = Movie
+movie.param.cursor = Next page
+movie.param.limit = How many
+movie.hint.id = The id of the movie
+movie.hint.cursor = The cursor the page before gave
+movie.hint.limit = At most this many movies on the page

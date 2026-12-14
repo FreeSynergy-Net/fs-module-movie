@@ -1,0 +1,20 @@
+# Woerter des Moduls movie (Unicode MessageFormat 2). Ein Eintrag je Bezeichnung von catalog/commands.json und je Feld von catalog/forms.json
+# (die Namen sind die schema.org-Eigenschaften). Source of truth; `fs-release pack-texts` packs it.
+movie = Film
+movie.name = Titel
+movie.description = Inhalt
+movie.date-published = Jahr
+movie.duration = Laufzeit
+movie.genre = Genre
+movie.director = Regie
+movie.author = Drehbuch
+movie.actor = Darsteller
+movie.cmd.list = Filme auflisten
+movie.cmd.get = Film nachschlagen
+movie.cmd.open = Film mit Mitwirkenden oeffnen
+movie.param.id = Film
+movie.param.cursor = Naechste Seite
+movie.param.limit = Wie viele
+movie.hint.id = Die Id des Films
+movie.hint.cursor = Der Cursor, den die Seite davor gab
+movie.hint.limit = Hoechstens so viele Filme auf der Seite

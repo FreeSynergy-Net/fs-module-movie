@@ -1,0 +1,35 @@
+[package]
+name = "fs-movie-module"
+description = "The movie module: the kind Movie (a CreativeWork) and the kind Credit (a role entry that refers to a person profile by reference), the port Movies and a memory store with sample movies"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+include = ["src/**", "data/**", "tests/**"]
+
+[lib]
+name = "fs_movie_module"
+
+[features]
+# The rows every store of the port must pass (`kit::run`), for the crates that implement `Movies`.
+conformance = []
+
+[dependencies]
+async-trait = "0.1"
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+serde = { version = "1", features = ["derive"] }
+# Import data (sample movies, the roles) is TOML (CLAUDE.md section 8).
+toml = "0.8"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[[test]]
+name = "store"
+required-features = ["conformance"]

@@ -1,0 +1,110 @@
+{
+  "module": "movie",
+  "version": "0.0.1",
+  "contract": "movie",
+  "contract_version": "0.1.0",
+  "scope": "own-contract",
+  "form_source_level": 1,
+  "requires": [
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.7.0"
+    }
+  ],
+  "commands": [
+    {
+      "capability": "movie.list",
+      "object": "Movie",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "movie.cmd.list",
+      "access": "read",
+      "params": [
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "movie.param.cursor",
+          "hint": "movie.hint.cursor",
+          "order": 1
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "movie.param.limit",
+          "hint": "movie.hint.limit",
+          "order": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "movie-list",
+        "text": {
+          "en": "List movies, one page at a time, in the order they are kept. Optional: cursor (the next page) and limit. The answer is movie-list:<n> for the movies of the page, with :more when another page follows, and the cursor in the record. The movies themselves are the rows of the form rows.",
+          "de": "Listet Filme seitenweise auf, in der Reihenfolge, in der sie gehalten werden. Wahlweise: cursor (naechste Seite) und limit. Die Antwort ist movie-list:<n> fuer die Filme der Seite, mit :more, wenn eine weitere Seite folgt, und dem Cursor im Datensatz. Die Filme selbst sind die Zeilen der Form rows."
+        }
+      }
+    },
+    {
+      "capability": "movie.get",
+      "object": "Movie",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "movie.cmd.get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "movie.param.id",
+          "hint": "movie.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "movie-get",
+        "text": {
+          "en": "Look up one movie by its id. The answer is its record and the word movie-found; the movie without its credits is the form single-record with the id as scope. An unknown id is refused with unknown-record.",
+          "de": "Sucht einen Film ueber seine Id. Die Antwort ist sein Datensatz und das Wort movie-found; der Film ohne seine Mitwirkenden ist die Form single-record mit der Id als Bereich. Eine unbekannte Id wird mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "movie.open",
+      "object": "Movie",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "movie.cmd.open",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "movie.param.id",
+          "hint": "movie.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "movie-open",
+        "text": {
+          "en": "Open a movie with its credits. Every credit is a role and the reference of a person (a profile of the module person); the module never holds a name or any other data of a person. The answer is the word movie-opened and the record <id>@credits, which the form single-record opens as its scope. Nothing is changed.",
+          "de": "Oeffnet einen Film mit seinen Mitwirkenden. Jede Mitwirkung ist eine Rolle und die Referenz auf eine Person (ein Profil des Moduls person); das Modul haelt nie einen Namen oder andere Daten einer Person. Die Antwort ist das Wort movie-opened und der Datensatz <id>@credits, den die Form single-record als Bereich oeffnet. Es wird nichts geaendert."
+        }
+      }
+    }
+  ]
+}
