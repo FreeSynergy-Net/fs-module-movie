@@ -16,8 +16,8 @@ pub enum MovieProblem {
     NotFound(MovieId),
     /// A title is empty.
     TitleEmpty,
-    /// A release year that has not four digits.
-    YearBad,
+    /// A release date that is no `YYYY`, `YYYY-MM` or `YYYY-MM-DD` of a day that exists.
+    DateBad,
     /// A role the table of roles does not list.
     RoleUnknown(String),
     /// A credit that refers to something that is not a person, a profile, a group or an organisation of this system.
@@ -41,7 +41,7 @@ impl fmt::Display for MovieProblem {
         match self {
             Self::NotFound(id) => write!(f, "no movie {id}"),
             Self::TitleEmpty => f.write_str("the title is empty"),
-            Self::YearBad => f.write_str("a release year has four digits"),
+            Self::DateBad => f.write_str("a release date is YYYY, YYYY-MM or YYYY-MM-DD"),
             Self::RoleUnknown(word) => write!(f, "no role \"{word}\" in the table of roles"),
             Self::PersonRefBad => f.write_str("a credit refers to a person by a valid reference"),
             Self::Type(why) => write!(f, "{why:?}"),

@@ -3,12 +3,16 @@
 movie = Movie
 movie.name = Title
 movie.description = Synopsis
-movie.date-published = Year
+movie.date-published = Release date
 movie.duration = Runtime
 movie.genre = Genre
 movie.director = Director
 movie.author = Writer
 movie.actor = Actor
+movie.person = Person
+movie.role-name = Role
+movie.character-name = Part
+movie.movie = Movie
 movie.cmd.list = List movies
 movie.cmd.get = Look up movie
 movie.cmd.open = Open movie with credits

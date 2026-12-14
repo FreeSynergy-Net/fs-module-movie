@@ -3,12 +3,16 @@
 movie = Film
 movie.name = Titel
 movie.description = Inhalt
-movie.date-published = Jahr
+movie.date-published = Erscheinungsdatum
 movie.duration = Laufzeit
 movie.genre = Genre
 movie.director = Regie
 movie.author = Drehbuch
 movie.actor = Darsteller
+movie.person = Person
+movie.role-name = Rolle
+movie.character-name = Figur
+movie.movie = Film
 movie.cmd.list = Filme auflisten
 movie.cmd.get = Film nachschlagen
 movie.cmd.open = Film mit Mitwirkenden oeffnen

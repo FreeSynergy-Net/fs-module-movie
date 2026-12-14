@@ -10,6 +10,7 @@
 
 mod commands;
 mod credit;
+mod date;
 mod kind;
 #[cfg(feature = "conformance")]
 pub mod kit;
@@ -21,10 +22,10 @@ mod role;
 mod samples;
 mod store;
 mod words;
-mod year;
 
 pub use commands::MovieCommands;
 pub use credit::Credit;
+pub use date::ReleaseDate;
 pub use kind::{CreditKind, MovieKind};
 pub use memory::MemoryMovies;
 pub use movie::Movie;
@@ -33,4 +34,3 @@ pub use problem::MovieProblem;
 pub use role::{Role, Roles};
 pub use samples::{SAMPLE_SOURCE, SamplePerson, Samples};
 pub use store::{MoviePage, Movies, PageRequest};
-pub use year::ReleaseYear;

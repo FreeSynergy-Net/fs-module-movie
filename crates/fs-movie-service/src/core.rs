@@ -25,7 +25,7 @@ use crate::forms::{
 };
 use crate::limits::Limits;
 use crate::rows::{opened, row, whole};
-use crate::scope::MovieScope;
+use crate::scope::{MovieScope, RowsScope};
 
 /// The movie module over one store of movies, the limits it keeps and the rules that say who may.
 pub struct MovieCore<R> {
@@ -48,11 +48,9 @@ impl<R: Movies + 'static> MovieCore<R> {
     }
 
     async fn rows_page(&self, q: &PageQuery) -> Result<Page, Refusal> {
-        if !q.scope.is_empty() && q.scope != "all" {
-            return Err(refuse(
-                kinds::UNKNOWN_SCOPE,
-                "the rows of this module have the scope \"all\" (or none)",
-            ));
+        let scope = RowsScope::parse(&q.scope)?;
+        if scope != RowsScope::Movies {
+            return self.credits_page(&scope, q).await;
         }
         let skip = match q.cursor.trim() {
             "" => 0,
@@ -121,7 +119,7 @@ impl<R: Movies + 'static> ModuleRead for MovieCore<R> {
         let Some(form) = served(&q.form) else {
             return Err(refuse(
                 kinds::UNKNOWN_FORM,
-                "this module draws rows@1.0.0 and single-record@1.2.0",
+                "this module draws rows@1.0.0 (the movies, or the credits by scope) and single-record@1.2.0",
             ));
         };
         if self.rules.hidden(cx, "", "").is_some() {

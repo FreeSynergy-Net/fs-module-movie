@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use fs_kernel_types::PersonArt;
+use fs_kernel_types::{BasicValue as _, PersonArt};
 use fs_movie_module::{CreditKind, MovieCommands, MovieKind, Roles, Samples};
 
 #[test]
@@ -78,4 +78,39 @@ fn the_roles_map_to_schema_org_properties_and_the_set_has_its_source_id() {
         fs_movie_module::SAMPLE_SOURCE
     );
     assert_eq!(fs_movie_module::SAMPLE_SOURCE, "movie.sample");
+}
+
+#[test]
+fn the_release_date_keeps_its_precision_and_nothing_is_made_up() {
+    let samples = Samples::standard(&Roles::standard());
+    let shown: Vec<String> = samples
+        .movies
+        .iter()
+        .map(|m| m.released().to_string())
+        .collect();
+    assert!(
+        shown.contains(&"1974-05-12".to_owned()),
+        "a full day stays a day"
+    );
+    assert!(
+        shown.contains(&"1981-09".to_owned()),
+        "a month stays a month"
+    );
+    assert!(
+        shown.iter().filter(|d| d.len() == 4).count() >= 10,
+        "a year stays a year (no 1 January)"
+    );
+    assert!(shown.iter().all(|d| !d.ends_with("-01-01")));
+}
+
+#[test]
+fn the_people_come_from_one_table_with_the_ids_of_the_person_directory_samples() {
+    let samples = Samples::standard(&Roles::standard());
+    assert_eq!(samples.people.len(), 24);
+    for (i, p) in samples.people.iter().enumerate() {
+        assert_eq!(
+            p.person.id.canonical(),
+            format!("urn:uuid:00000000-0000-7000-8000-{:012x}", 0x40 + i)
+        );
+    }
 }

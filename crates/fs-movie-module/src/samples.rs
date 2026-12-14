@@ -1,9 +1,10 @@
 //! The sample movies, read from data.
 //!
-//! Pattern: Factory (from import data) - `data/samples.toml` is TOML; the loader turns each entry into a checked `Movie`. The people of
-//! the file are fictional and are listed once (`[[person]]`): a credit names them by their key, and the loader turns the key into a
-//! `PersonRef` (art `Profile`, a written-down contact). The names of the people are sample data for the module person, which creates
-//! the profiles; the movies never hold them. No movie text is in code.
+//! Pattern: Factory (from import data) - `data/samples.toml` is TOML; the loader turns each entry into a checked `Movie`. The people
+//! are fictional and are listed once, in `data/people.toml` (key -> number of the sample entry in the person directory): a credit names
+//! a person by the key, and the loader turns the key into a `PersonRef` (art `Profile`, a written-down contact until it is matched to a
+//! real account). This table is the ONLY place the samples take a person id from. The names are display data that moves to the sample
+//! set of the person directory; the movies never hold them. No movie text is in code.
 
 use std::collections::BTreeMap;
 
@@ -13,26 +14,31 @@ use fs_kernel_types::{
 use serde::Deserialize;
 
 use crate::words::unreadable;
-use crate::{Credit, Movie, MovieId, MovieProblem, MovieTitle, ReleaseYear, Roles};
+use crate::{Credit, Movie, MovieId, MovieProblem, MovieTitle, ReleaseDate, Roles};
 
 /// The fixed source id of the shipped set: programs point to it and ship no copy.
 pub const SAMPLE_SOURCE: &str = "movie.sample";
 
 const STANDARD: &str = include_str!("../data/samples.toml");
+const PEOPLE: &str = include_str!("../data/people.toml");
 
 type Words = BTreeMap<String, String>;
 
 #[derive(Deserialize)]
 struct Raw {
     source: String,
-    person: Vec<RawPerson>,
     movie: Vec<RawMovie>,
+}
+
+#[derive(Deserialize)]
+struct RawPeople {
+    person: Vec<RawPerson>,
 }
 
 #[derive(Deserialize)]
 struct RawPerson {
     key: String,
-    reference: String,
+    n: u64,
     name: String,
 }
 
@@ -41,7 +47,7 @@ struct RawMovie {
     id: String,
     name: Words,
     #[serde(rename = "datePublished")]
-    date_published: u16,
+    date_published: String,
     duration: String,
     genre: String,
     description: Words,
@@ -62,6 +68,15 @@ pub struct SamplePerson {
     pub person: PersonRef,
     /// The display name, for the sample data of the module person only.
     pub name: String,
+}
+
+/// The reference of the sample person number `n`, in the form of the sample set of the person directory.
+fn sample_ref(n: u64) -> Result<PersonRef, MovieProblem> {
+    Ok(PersonRef {
+        id: Reference::parse(&format!("urn:uuid:00000000-0000-7000-8000-{n:012x}"))?,
+        art: PersonArt::Profile,
+        abzug: None,
+    })
 }
 
 /// The sample movies and the fictional people they refer to.
@@ -105,7 +120,7 @@ fn movie_of(
     Ok(Movie::kept(
         MovieId::read(&raw.id),
         MovieTitle::new(line_of(&raw.name)?)?,
-        ReleaseYear::new(raw.date_published)?,
+        ReleaseDate::parse(&raw.date_published)?,
         Duration::parse(&raw.duration)?,
         Keywords::parse(&raw.genre)?,
         line_of(&raw.description)?,
@@ -129,14 +144,11 @@ impl Samples {
     /// [`MovieProblem::Data`] for text that is no list of movies, or the problem of the first entry that is no movie.
     pub fn from_toml(text: &str, roles: &Roles) -> Result<Self, MovieProblem> {
         let raw: Raw = toml::from_str(text).map_err(|e| unreadable("samples", e))?;
+        let table: RawPeople = toml::from_str(PEOPLE).map_err(|e| unreadable("people", e))?;
         let mut by_key = BTreeMap::new();
         let mut people = Vec::new();
-        for p in &raw.person {
-            let person = PersonRef {
-                id: Reference::parse(&p.reference)?,
-                art: PersonArt::Profile,
-                abzug: None,
-            };
+        for p in &table.person {
+            let person = sample_ref(p.n)?;
             if by_key.insert(p.key.as_str(), person.clone()).is_some() {
                 return Err(unreadable("samples", format!("person {} twice", p.key)));
             }

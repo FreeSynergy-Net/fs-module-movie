@@ -5,14 +5,14 @@
 
 use fs_kernel_types::{Duration, Keywords, Line};
 
-use crate::{Credit, MovieId, MovieTitle, ReleaseYear, Role};
+use crate::{Credit, MovieId, MovieTitle, ReleaseDate, Role};
 
 /// A movie as the store keeps it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Movie {
     id: MovieId,
     title: MovieTitle,
-    year: ReleaseYear,
+    released: ReleaseDate,
     runtime: Duration,
     genres: Keywords,
     synopsis: Line,
@@ -25,7 +25,7 @@ impl Movie {
     pub fn kept(
         id: MovieId,
         title: MovieTitle,
-        year: ReleaseYear,
+        released: ReleaseDate,
         runtime: Duration,
         genres: Keywords,
         synopsis: Line,
@@ -34,7 +34,7 @@ impl Movie {
         Self {
             id,
             title,
-            year,
+            released,
             runtime,
             genres,
             synopsis,
@@ -54,10 +54,10 @@ impl Movie {
         &self.title
     }
 
-    /// The year of release.
+    /// The date of release, as exactly as it is known (a year stays a year).
     #[must_use]
-    pub fn year(&self) -> ReleaseYear {
-        self.year
+    pub fn released(&self) -> ReleaseDate {
+        self.released
     }
 
     /// The runtime.

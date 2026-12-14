@@ -13,6 +13,7 @@ use tokio::task::LocalSet;
 
 const ROWS: &str = "rows@1.0.0";
 const RECORD: &str = "single-record@1.2.0";
+const CREDITS: &str = "rows@1.0.0";
 const ORCHARD: &str = "movie-glass-orchard";
 
 macro_rules! connected {
@@ -40,7 +41,7 @@ async fn the_twenty_sample_movies_are_listed_and_one_opens_without_credits() {
         let row = &list.rows[0];
         assert_eq!(row.0, ORCHARD);
         assert_eq!(field(row, "name"), "The Glass Orchard");
-        assert_eq!(field(row, "datePublished"), "1974");
+        assert_eq!(field(row, "datePublished"), "1974-05-12");
         assert_eq!(field(row, "duration"), "PT1H52M");
         assert_eq!(row.1, ["movie.open"]);
 
@@ -67,17 +68,17 @@ async fn opening_a_movie_resolves_its_credits_to_references_and_never_to_names()
         assert_eq!(movie.1.len(), 0);
         assert_eq!(
             all(movie, "director"),
-            ["urn:uuid:01900000-0000-7000-8000-000000000201"]
+            ["urn:uuid:00000000-0000-7000-8000-000000000040"]
         );
         assert_eq!(
             all(movie, "author"),
-            ["urn:uuid:01900000-0000-7000-8000-000000000202"]
+            ["urn:uuid:00000000-0000-7000-8000-000000000041"]
         );
         assert_eq!(
             all(movie, "actor"),
             [
-                "urn:uuid:01900000-0000-7000-8000-000000000203 as Mara",
-                "urn:uuid:01900000-0000-7000-8000-000000000204 as The Warden",
+                "urn:uuid:00000000-0000-7000-8000-000000000042 as Mara",
+                "urn:uuid:00000000-0000-7000-8000-000000000043 as The Warden",
             ]
         );
         for line in all(movie, "actor") {
@@ -162,4 +163,58 @@ async fn a_bot_is_refused_at_the_door_and_another_person_is_refused_by_the_rules
             assert!(said.failed, "{said:?}");
         })
         .await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn the_credits_are_rows_of_their_own_form_for_one_movie_or_all() {
+    connected!(s, {
+        let one = page_with(s, CREDITS, "credits:movie-glass-orchard", "", 0)
+            .await
+            .unwrap();
+        assert_eq!(one.rows.len(), 4);
+        let first = &one.rows[0];
+        assert_eq!(first.0, "movie-glass-orchard#1");
+        assert_eq!(
+            field(first, "person"),
+            "urn:uuid:00000000-0000-7000-8000-000000000040"
+        );
+        assert_eq!(field(first, "roleName"), "director");
+        assert_eq!(field(first, "movie"), "The Glass Orchard");
+        assert_eq!(
+            one.rows[2]
+                .2
+                .iter()
+                .filter(|(p, _)| p == "characterName")
+                .count(),
+            1
+        );
+        let every = page_with(s, CREDITS, "credits", "", 10).await.unwrap();
+        assert_eq!(every.rows.len(), 10);
+        assert_eq!(every.next, "10");
+        let rest = page_with(s, CREDITS, "credits", &every.next, 500)
+            .await
+            .unwrap();
+        assert!(rest.rows.len() >= 70, "{}", rest.rows.len());
+        assert_eq!(rest.next, "");
+        assert!(
+            page_with(s, CREDITS, "credits:movie-nobody-filmed", "", 0)
+                .await
+                .is_err()
+        );
+    });
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_release_date_is_shown_as_exactly_as_it_is_known() {
+    connected!(s, {
+        let list = page_with(s, ROWS, "all", "", 0).await.unwrap();
+        let dates: Vec<&str> = list
+            .rows
+            .iter()
+            .map(|r| field(r, "datePublished"))
+            .collect();
+        assert_eq!(dates[0], "1974-05-12");
+        assert!(dates.iter().any(|d| d.len() == 4), "a year stays a year");
+        assert!(dates.iter().any(|d| d.len() == 7), "a month stays a month");
+    });
 }

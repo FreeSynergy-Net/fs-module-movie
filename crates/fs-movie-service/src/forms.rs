@@ -18,6 +18,8 @@ pub const LEVEL: u32 = 1;
 pub const FORM_ROWS: &str = "rows@1.0.0";
 /// One movie as a whole (scope = its id, or `<id>@credits` with the credits resolved to references); declared as `1.2.0`.
 pub const FORM_RECORD: &str = "single-record@1.2.0";
+/// The credits as rows: the same form `rows@1.0.0`, chosen by the scope `credits` (all) or `credits:<movie id>`; one row per person in a role.
+pub const FORM_CREDITS: &str = "rows@1.0.0";
 /// `movie.list`: the movies, paged.
 pub const COMMAND_LIST: &str = "movie.list";
 /// `movie.get`: one movie by id (read).

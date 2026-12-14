@@ -1,134 +1,14 @@
 # The fixed source id of this set: the programs point to it, they ship no copy of their own.
 source = "movie.sample"
 
-# Sample movies and the people of their credits. EVERYTHING here is fictional: no title, person or plot is a claim about a real film or a
-# real person. Import data, TOML (CLAUDE.md section 8). A credit names a person by the key of `[[person]]`; the module holds only the
-# reference (a written-down contact profile), the names are sample data for the module person.
-
-[[person]]
-key = "ada-vance"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000201"
-name = "Ada Vance"
-
-[[person]]
-key = "bruno-keller"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000202"
-name = "Bruno Keller"
-
-[[person]]
-key = "clara-oyelaran"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000203"
-name = "Clara Oyelaran"
-
-[[person]]
-key = "dmitri-falk"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000204"
-name = "Dmitri Falk"
-
-[[person]]
-key = "elena-marsh"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000205"
-name = "Elena Marsh"
-
-[[person]]
-key = "farid-lindqvist"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000206"
-name = "Farid Lindqvist"
-
-[[person]]
-key = "greta-holloway"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000207"
-name = "Greta Holloway"
-
-[[person]]
-key = "hugo-barros"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000208"
-name = "Hugo Barros"
-
-[[person]]
-key = "ingrid-solano"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000209"
-name = "Ingrid Solano"
-
-[[person]]
-key = "jonas-pell"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000210"
-name = "Jonas Pell"
-
-[[person]]
-key = "katya-brandt"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000211"
-name = "Katya Brandt"
-
-[[person]]
-key = "leon-achterberg"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000212"
-name = "Leon Achterberg"
-
-[[person]]
-key = "mira-tolliver"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000213"
-name = "Mira Tolliver"
-
-[[person]]
-key = "nils-okafor"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000214"
-name = "Nils Okafor"
-
-[[person]]
-key = "olivia-draper"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000215"
-name = "Olivia Draper"
-
-[[person]]
-key = "pavel-quist"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000216"
-name = "Pavel Quist"
-
-[[person]]
-key = "rosa-whitlock"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000217"
-name = "Rosa Whitlock"
-
-[[person]]
-key = "samir-venn"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000218"
-name = "Samir Venn"
-
-[[person]]
-key = "tilda-moreau"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000219"
-name = "Tilda Moreau"
-
-[[person]]
-key = "ulrich-zane"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000220"
-name = "Ulrich Zane"
-
-[[person]]
-key = "vera-cho"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000221"
-name = "Vera Cho"
-
-[[person]]
-key = "walt-ferreira"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000222"
-name = "Walt Ferreira"
-
-[[person]]
-key = "xenia-rowan"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000223"
-name = "Xenia Rowan"
-
-[[person]]
-key = "yusuf-halloran"
-reference = "urn:uuid:01900000-0000-7000-8000-000000000224"
-name = "Yusuf Halloran"
+# Sample movies. EVERYTHING here is fictional: no title, person or plot is a claim about a real film or a real person. Import data, TOML
+# (CLAUDE.md section 8). A credit names a person by the key of `people.toml`, the one table of the people; the module holds only the
+# reference (a written-down contact profile). `datePublished` keeps its precision: `"1974"` is a year, `"1974-05"` a month, `"1974-05-12"` a day.
 
 [[movie]]
 id = "movie-glass-orchard"
 name = { en = "The Glass Orchard", de = "Der Glasgarten" }
-datePublished = 1974
+datePublished = "1974-05-12"
 duration = "PT1H52M"
 genre = "drama, mystery"
 description = { en = "A caretaker finds that the trees of a greenhouse orchard bloom only when someone lies." }
@@ -142,7 +22,7 @@ credits = [
 [[movie]]
 id = "movie-last-lighthouse"
 name = { en = "The Last Lighthouse", de = "Der letzte Leuchtturm" }
-datePublished = 1981
+datePublished = "1981-09"
 duration = "PT1H38M"
 genre = "adventure, drama"
 description = { en = "Two rivals race to keep the final lamp of a drowned coast burning for one more winter." }
@@ -156,7 +36,7 @@ credits = [
 [[movie]]
 id = "movie-paper-moon-river"
 name = { en = "Paper Moon River", de = "Papiermondfluss" }
-datePublished = 1966
+datePublished = "1966"
 duration = "PT1H27M"
 genre = "comedy, romance"
 description = { en = "A cut-out moon falls into a river town and everybody wants to take it home." }
@@ -170,7 +50,7 @@ credits = [
 [[movie]]
 id = "movie-salt-and-static"
 name = { en = "Salt and Static", de = "Salz und Rauschen" }
-datePublished = 1992
+datePublished = "1992"
 duration = "PT1H45M"
 genre = "thriller, sci-fi"
 description = { en = "A radio operator hears her own voice in a signal from a decade ahead." }
@@ -184,7 +64,7 @@ credits = [
 [[movie]]
 id = "movie-seven-bridges"
 name = { en = "Seven Bridges Home", de = "Sieben Brücken heim" }
-datePublished = 1958
+datePublished = "1958"
 duration = "PT2H03M"
 genre = "drama"
 description = { en = "A family walks home across seven bridges, and each one costs them something they carried." }
@@ -198,7 +78,7 @@ credits = [
 [[movie]]
 id = "movie-the-quiet-engine"
 name = { en = "The Quiet Engine", de = "Die leise Maschine" }
-datePublished = 2003
+datePublished = "2003"
 duration = "PT1H33M"
 genre = "sci-fi, drama"
 description = { en = "A repair robot learns to hum so the village will stop being afraid of the silence." }
@@ -212,7 +92,7 @@ credits = [
 [[movie]]
 id = "movie-midnight-ferry"
 name = { en = "Midnight Ferry", de = "Mitternachtsfähre" }
-datePublished = 1977
+datePublished = "1977"
 duration = "PT1H41M"
 genre = "mystery, thriller"
 description = { en = "The last ferry of the night carries one passenger too many." }
@@ -226,7 +106,7 @@ credits = [
 [[movie]]
 id = "movie-honey-and-thunder"
 name = { en = "Honey and Thunder", de = "Honig und Donner" }
-datePublished = 1989
+datePublished = "1989"
 duration = "PT1H36M"
 genre = "comedy"
 description = { en = "A beekeeper and a weather forecaster feud over whose fault the storm is." }
@@ -240,7 +120,7 @@ credits = [
 [[movie]]
 id = "movie-ninth-winter"
 name = { en = "The Ninth Winter", de = "Der neunte Winter" }
-datePublished = 2011
+datePublished = "2011"
 duration = "PT1H58M"
 genre = "drama, history"
 description = { en = "A village keeps a diary for nine winters, and the diary starts keeping them." }
@@ -255,7 +135,7 @@ credits = [
 [[movie]]
 id = "movie-clockwork-meadow"
 name = { en = "Clockwork Meadow", de = "Uhrwerkwiese" }
-datePublished = 1972
+datePublished = "1972"
 duration = "PT1H22M"
 genre = "fantasy, family"
 description = { en = "Children discover that the meadow behind the school ticks, and that it is running late." }
@@ -269,7 +149,7 @@ credits = [
 [[movie]]
 id = "movie-red-kite-summer"
 name = { en = "Red Kite Summer", de = "Roter Drachensommer" }
-datePublished = 1995
+datePublished = "1995"
 duration = "PT1H29M"
 genre = "family, adventure"
 description = { en = "A summer of kite-building turns into a search for the girl who lost the string." }
@@ -283,7 +163,7 @@ credits = [
 [[movie]]
 id = "movie-the-lantern-code"
 name = { en = "The Lantern Code", de = "Der Laternencode" }
-datePublished = 2008
+datePublished = "2008"
 duration = "PT1H49M"
 genre = "mystery"
 description = { en = "A librarian decodes the pattern of lanterns that light up one street each night." }
@@ -297,7 +177,7 @@ credits = [
 [[movie]]
 id = "movie-small-hours"
 name = { en = "Small Hours", de = "Kleine Stunden" }
-datePublished = 2016
+datePublished = "2016"
 duration = "PT1H31M"
 genre = "drama, romance"
 description = { en = "Two night-shift workers share a bench, a thermos and slowly a life." }
@@ -311,7 +191,7 @@ credits = [
 [[movie]]
 id = "movie-the-tin-orchestra"
 name = { en = "The Tin Orchestra", de = "Das Blechorchester" }
-datePublished = 1969
+datePublished = "1969"
 duration = "PT1H44M"
 genre = "comedy, musical"
 description = { en = "A town band made of scrap metal enters the one contest it cannot win." }
@@ -326,7 +206,7 @@ credits = [
 [[movie]]
 id = "movie-winter-without-kings"
 name = { en = "A Winter Without Kings", de = "Ein Winter ohne Könige" }
-datePublished = 1984
+datePublished = "1984"
 duration = "PT2H12M"
 genre = "history, drama"
 description = { en = "In an invented mountain country, a council argues a whole winter about who should rule." }
@@ -340,7 +220,7 @@ credits = [
 [[movie]]
 id = "movie-echo-garden"
 name = { en = "Echo Garden", de = "Echogarten" }
-datePublished = 2019
+datePublished = "2019"
 duration = "PT1H26M"
 genre = "sci-fi, family"
 description = { en = "A girl plants questions in a garden and the garden answers in other voices." }
@@ -354,7 +234,7 @@ credits = [
 [[movie]]
 id = "movie-the-long-way-round"
 name = { en = "The Long Way Round the Hill", de = "Der lange Weg um den Hügel" }
-datePublished = 1963
+datePublished = "1963"
 duration = "PT1H40M"
 genre = "adventure, comedy"
 description = { en = "A postman refuses the shortcut and delivers every letter to the wrong century." }
@@ -368,7 +248,7 @@ credits = [
 [[movie]]
 id = "movie-glasshouse-radio"
 name = { en = "Glasshouse Radio", de = "Glashausradio" }
-datePublished = 2001
+datePublished = "2001"
 duration = "PT1H35M"
 genre = "drama, mystery"
 description = { en = "A pirate station broadcasts from a greenhouse and nobody can find the antenna." }
@@ -382,7 +262,7 @@ credits = [
 [[movie]]
 id = "movie-the-borrowed-sea"
 name = { en = "The Borrowed Sea", de = "Das geliehene Meer" }
-datePublished = 1998
+datePublished = "1998"
 duration = "PT1H54M"
 genre = "fantasy, adventure"
 description = { en = "A desert town borrows the sea for one night and must return it before dawn." }
@@ -396,7 +276,7 @@ credits = [
 [[movie]]
 id = "movie-the-thirteenth-door"
 name = { en = "The Thirteenth Door", de = "Die dreizehnte Tür" }
-datePublished = 1987
+datePublished = "1987"
 duration = "PT1H37M"
 genre = "thriller, fantasy"
 description = { en = "A building has twelve doors on its plan and a thirteenth that only opens inward." }

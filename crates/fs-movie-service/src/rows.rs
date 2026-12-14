@@ -33,7 +33,7 @@ fn shell(movie: &Movie, mut values: Vec<Value>) -> RecordView {
     movie.id().as_str().clone_into(&mut view.id);
     let head = [
         value("name", &movie.title().shown(&chain()).unwrap_or_default()),
-        value("datePublished", &movie.year().to_string()),
+        value("datePublished", &movie.released().to_string()),
         value("duration", &movie.runtime().canonical()),
         value("description", &shown(movie.synopsis())),
     ];
@@ -83,4 +83,31 @@ pub(crate) fn opened(movie: &Movie) -> RecordView {
     let mut view = shell(movie, values);
     view.may.clear();
     view
+}
+
+/// The credits of a movie as rows of the form `credits`: the id is `<movie id>#<n>` (n counts the credits of the movie from 1), the
+/// columns are the schema.org-like `person` (the REFERENCE of the person: the display name is the business of the module person and
+/// is not asked here yet, a card), `roleName`, `characterName` (when the role has a part) and `movie` (its title).
+#[must_use]
+pub(crate) fn credit_rows(movie: &Movie) -> Vec<RecordView> {
+    let title = movie.title().shown(&chain()).unwrap_or_default();
+    movie
+        .credits()
+        .iter()
+        .enumerate()
+        .map(|(at, c)| {
+            let mut view = RecordView::default();
+            view.id = format!("{}#{}", movie.id().as_str(), at + 1);
+            let mut values = vec![
+                value("person", &c.person().id.canonical()),
+                value("roleName", c.role().key()),
+            ];
+            if let Some(part) = c.character() {
+                values.push(value("characterName", &shown(part)));
+            }
+            values.push(value("movie", &title));
+            view.values = values;
+            view
+        })
+        .collect()
 }

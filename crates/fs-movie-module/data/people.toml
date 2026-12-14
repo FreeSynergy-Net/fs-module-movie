@@ -1,0 +1,127 @@
+# The people of the sample credits: the ONE place the movie samples take a person id from (a credit names a person by `key`).
+# EVERYONE here is fictional. `n` is the number of the sample entry in the sample set of the person directory
+# (fs-person-directory, `sample_ref(n)`): the reference is urn:uuid:00000000-0000-7000-8000-<n as 12 hex digits>, the art Profile
+# (a written-down contact until it is matched to a real account). The range 0x40..0x57 is still to be confirmed by the owner of
+# fs-kernel-interfaces.
+# `name` is display data that MOVES to the sample set of fs-person-directory (`sample_name(n)`, after the 0.7.0 tag); until then it
+# stays here, for the person sample data only. The movies never read it. See the card in CHECKLIST.md.
+
+[[person]]
+key = "ada-vance"
+n = 0x40
+name = "Ada Vance"
+
+[[person]]
+key = "bruno-keller"
+n = 0x41
+name = "Bruno Keller"
+
+[[person]]
+key = "clara-oyelaran"
+n = 0x42
+name = "Clara Oyelaran"
+
+[[person]]
+key = "dmitri-falk"
+n = 0x43
+name = "Dmitri Falk"
+
+[[person]]
+key = "elena-marsh"
+n = 0x44
+name = "Elena Marsh"
+
+[[person]]
+key = "farid-lindqvist"
+n = 0x45
+name = "Farid Lindqvist"
+
+[[person]]
+key = "greta-holloway"
+n = 0x46
+name = "Greta Holloway"
+
+[[person]]
+key = "hugo-barros"
+n = 0x47
+name = "Hugo Barros"
+
+[[person]]
+key = "ingrid-solano"
+n = 0x48
+name = "Ingrid Solano"
+
+[[person]]
+key = "jonas-pell"
+n = 0x49
+name = "Jonas Pell"
+
+[[person]]
+key = "katya-brandt"
+n = 0x4a
+name = "Katya Brandt"
+
+[[person]]
+key = "leon-achterberg"
+n = 0x4b
+name = "Leon Achterberg"
+
+[[person]]
+key = "mira-tolliver"
+n = 0x4c
+name = "Mira Tolliver"
+
+[[person]]
+key = "nils-okafor"
+n = 0x4d
+name = "Nils Okafor"
+
+[[person]]
+key = "olivia-draper"
+n = 0x4e
+name = "Olivia Draper"
+
+[[person]]
+key = "pavel-quist"
+n = 0x4f
+name = "Pavel Quist"
+
+[[person]]
+key = "rosa-whitlock"
+n = 0x50
+name = "Rosa Whitlock"
+
+[[person]]
+key = "samir-venn"
+n = 0x51
+name = "Samir Venn"
+
+[[person]]
+key = "tilda-moreau"
+n = 0x52
+name = "Tilda Moreau"
+
+[[person]]
+key = "ulrich-zane"
+n = 0x53
+name = "Ulrich Zane"
+
+[[person]]
+key = "vera-cho"
+n = 0x54
+name = "Vera Cho"
+
+[[person]]
+key = "walt-ferreira"
+n = 0x55
+name = "Walt Ferreira"
+
+[[person]]
+key = "xenia-rowan"
+n = 0x56
+name = "Xenia Rowan"
+
+[[person]]
+key = "yusuf-halloran"
+n = 0x57
+name = "Yusuf Halloran"

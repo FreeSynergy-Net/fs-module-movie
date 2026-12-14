@@ -73,6 +73,10 @@ fn the_words_pair_up_and_cover_every_label_of_the_commands_and_the_columns() {
         "director",
         "author",
         "actor",
+        "person",
+        "role-name",
+        "character-name",
+        "movie",
     ] {
         labels.insert(format!("movie.{word}"));
     }

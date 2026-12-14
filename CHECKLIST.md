@@ -11,11 +11,14 @@ These are the open items for this repo.
 
 - [ ] `movie.create`, `movie.edit` and `movie.delete`, and the commands to add and remove a credit (with the expected revision, as in fs-module-document).
 - [ ] Store over fs-objects (crate `fs-movie-store`, a second implementation of the port `Movies`, run by the conformance kit); the service runs on the memory store seeded with the samples until then.
-- [ ] Credits resolved to display names: the module person gives the name of a profile; today `director`, `actor` and `author` values are references.
+- [ ] Credits resolved to display names: the module person gives the name of a profile; today the `person` column of the credits rows and the `director`, `actor` and `author` values are references (slice 2 made the credits rows of their own).
 - [ ] Group and organisation credits (studio, production company) with their own roles (producer, composer, cinematographer ...): new entries of `data/roles.toml`, no code.
-- [ ] The release year as a full `datePublished` date where the day is known; the year stays the default.
+- [x] The release date keeps its precision: `datePublished` is a year, a month or a day (ISO 8601 reduced precision), a year stays a year (2026-12-14, slice 2).
+- [ ] A partial date as a type in fs-kernel-types (year / month / day precision): `ReleaseDate` of this module is the interim; take the shared type when it exists.
 - [ ] Reader's language chain from the connection instead of the fixed `en` for titles and synopses; German synopses for the samples.
 - [ ] Posters and trailers as media objects (waits for the media variants of fs-kernel-types); import of foreign movie data keeps its source licence.
+- [ ] K1 before the tag, BLOCKED on the interfaces owner: the 24 sample people (slug, display name, n = 0x40..0x57, see REPORT-slice2) move to the sample set of fs-person-directory (`sample()`, `sample_ref(n)`, `sample_name`; after the 0.7.0 tag, confirm the id range); then delete the `name` column of `data/people.toml` (the movie samples already point at the ids).
+- [ ] Upstream card for the module conformance kit: a read-command row (a read command changes nothing, answers by the declared kind, and a read of a `rows` scope that the module does not know is refused with `unknown-scope`), so every module is checked the same way.
 - [ ] Remove the DEV PATCH block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged.
 - [ ] First CI run on the branch head (fmt, clippy, tests, the windows job).
 

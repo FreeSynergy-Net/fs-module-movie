@@ -50,7 +50,12 @@ impl FormSourceFixture for Fx {
             ],
         );
         "movie-glass-orchard@credits".clone_into(&mut record.scope);
-        vec![rows, record]
+        let mut credits = DeclaredForm::new(
+            "rows@1.0.0",
+            ["person", "roleName", "characterName", "movie"],
+        );
+        "credits:movie-glass-orchard".clone_into(&mut credits.scope);
+        vec![rows, record, credits]
     }
 
     fn commands(&self) -> Vec<DeclaredCommand> {

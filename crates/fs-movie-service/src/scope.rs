@@ -46,3 +46,33 @@ impl MovieScope {
         format!("{id}@{CREDITS}")
     }
 }
+
+/// The scope of the form `rows`: the movies, or the credits of one movie or of all.
+///
+/// Pattern: Value Object (parse once at the edge) - `all` (or none) the movies, `credits` the credits of every movie,
+/// `credits:<movie id>` the credits of one movie.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum RowsScope {
+    /// The movies.
+    Movies,
+    /// The credits of every movie.
+    AllCredits,
+    /// The credits of one movie.
+    CreditsOf(MovieId),
+}
+
+impl RowsScope {
+    pub(crate) fn parse(text: &str) -> Result<Self, Refusal> {
+        match text {
+            "" | "all" => Ok(Self::Movies),
+            "credits" => Ok(Self::AllCredits),
+            other => match other.strip_prefix("credits:") {
+                Some(id) if !id.is_empty() => Ok(Self::CreditsOf(MovieId::read(id))),
+                _ => Err(refuse(
+                    kinds::UNKNOWN_SCOPE,
+                    "the rows of this module have the scope \"all\" (the movies), \"credits\" or \"credits:<movie id>\"",
+                )),
+            },
+        }
+    }
+}

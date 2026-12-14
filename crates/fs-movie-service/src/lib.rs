@@ -17,6 +17,7 @@ mod catalog;
 mod commands;
 mod compose;
 mod core;
+mod credits;
 mod errors;
 mod forms;
 mod limits;
@@ -29,7 +30,8 @@ pub use catalog::{COMMANDS, FORMS};
 pub use compose::{build, build_over};
 pub use core::MovieCore;
 pub use forms::{
-    COMMAND_GET, COMMAND_LIST, COMMAND_OPEN, FORM_RECORD, FORM_ROWS, LEVEL, PROGRAM, PROVIDER,
+    COMMAND_GET, COMMAND_LIST, COMMAND_OPEN, FORM_CREDITS, FORM_RECORD, FORM_ROWS, LEVEL, PROGRAM,
+    PROVIDER,
 };
 pub use limits::{Limits, PageSize};
 pub use service::MovieService;
