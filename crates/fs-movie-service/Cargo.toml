@@ -7,7 +7,7 @@ repository.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-publish = false # composition root: ships as the CI package; its catalog/ files lie outside the crate, so it cannot be packed for the registry
+publish = false # composition root: its catalog/ files lie outside the crate, so it cannot be packed for the registry; the program package comes with the release caller (card)
 
 [lib]
 name = "fs_movie_service"

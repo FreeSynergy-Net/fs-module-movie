@@ -4,7 +4,7 @@ Version = tag.
 
 ## 0.0.1
 
-- `fs-movie-service` is `publish = false` (composition root, ships as the CI package; it embeds `catalog/` files that lie outside the crate). Only `fs-movie-module` goes to the registry. Written with AI help, Claude Sonnet 5.5.
+- `fs-movie-service` is `publish = false` (composition root; it embeds `catalog/` files that lie outside the crate). Only `fs-movie-module` goes to the registry. The module has no release caller yet (only check, semver, windows), so this tag publishes the module crate only; the program package comes with the release caller (card for 0.0.2). Written with AI help, Claude Sonnet 5.5.
 
 Working version, only lightly tested, may change.
 
