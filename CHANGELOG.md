@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## Unreleased
+## 0.0.1
+
+Working version, only lightly tested, may change.
 
 - Pin only (written with AI help, Claude Sonnet 5.5): fs-rpc, fs-kernel-rights, fs-kernel-service-kit and fs-kernel-service-shell are taken from the registry at 0.7.0 (fs-kernel-interfaces 0.7.0 already was); the git-rev dev patch of the contracts is gone; fs-kernel-types 0.1.13 from the registry (base kinds included); MSRV 1.95. The module person comes from the registry at 0.7.0 too. No change of behaviour.
 - Slice 2: the credits as rows (`rows@1.0.0`, scope `credits` or `credits:<movie id>`, kind `Credit`: person, roleName, characterName, movie); `ReleaseYear` becomes `ReleaseDate` (ISO 8601 reduced precision: year, month or day, never a made-up 1 January); the people of the samples come from the one table `data/people.toml` with the ids of the sample set of the person directory (0x40..0x57). Written with the help of Claude Sonnet 5.5 (Anthropic).
