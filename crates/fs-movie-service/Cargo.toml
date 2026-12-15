@@ -7,7 +7,7 @@ repository.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-publish = ["freesynergy"]
+publish = false # composition root: ships as the CI package; its catalog/ files lie outside the crate, so it cannot be packed for the registry
 
 [lib]
 name = "fs_movie_service"

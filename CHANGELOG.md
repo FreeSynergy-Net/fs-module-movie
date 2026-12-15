@@ -4,6 +4,8 @@ Version = tag.
 
 ## 0.0.1
 
+- `fs-movie-service` is `publish = false` (composition root, ships as the CI package; it embeds `catalog/` files that lie outside the crate). Only `fs-movie-module` goes to the registry. Written with AI help, Claude Sonnet 5.5.
+
 Working version, only lightly tested, may change.
 
 - Pin only (written with AI help, Claude Sonnet 5.5): fs-rpc, fs-kernel-rights, fs-kernel-service-kit and fs-kernel-service-shell are taken from the registry at 0.7.0 (fs-kernel-interfaces 0.7.0 already was); the git-rev dev patch of the contracts is gone; fs-kernel-types 0.1.13 from the registry (base kinds included); MSRV 1.95. The module person comes from the registry at 0.7.0 too. No change of behaviour.
