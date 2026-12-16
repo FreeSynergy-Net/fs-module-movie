@@ -863,7 +863,7 @@ dependencies = [
 
 [[package]]
 name = "fs-movie-module"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "async-trait",
  "fs-kernel-types",
@@ -874,7 +874,7 @@ dependencies = [
 
 [[package]]
 name = "fs-movie-service"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "capnp",
  "capnp-rpc",

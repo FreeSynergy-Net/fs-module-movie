@@ -23,4 +23,4 @@ These are the open items for this repo.
 - [ ] First CI run on the branch head (fmt, clippy, tests, the windows job).
 
 Prepared with the help of an AI assistant (Claude).
-- [ ] 15.12. Release caller (Windows build + smoke test, model fs-module-group `release.yml`) for movie: the 0.0.1 tag publishes `fs-movie-module` only; the program package of `fs-movie-service` comes with the caller (0.0.2).
+- [x] 15.12. Release caller (Windows build + smoke test, model fs-module-group `release.yml`) for movie: the 0.0.1 tag publishes `fs-movie-module` only; the program package of `fs-movie-service` comes with the caller (0.0.2). Done 2026-12-16 (caller present; `catalog/settings.toml` added in 0.0.2).

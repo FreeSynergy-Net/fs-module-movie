@@ -17,7 +17,7 @@ name = "fs-movie-service"
 path = "src/main.rs"
 
 [dependencies]
-fs-movie-module = { path = "../fs-movie-module", version = "0.0.1", registry = "freesynergy" }
+fs-movie-module = { path = "../fs-movie-module", version = "0.0.2", registry = "freesynergy" }
 # The contract of the module (renamed R-2: fs-interfaces -> fs-kernel-interfaces, fs-module -> fs-kernel-module).
 fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
 fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }
@@ -34,7 +34,7 @@ tokio = { version = "1", features = ["rt"] }
 [dev-dependencies]
 # The conformance suite every module passes (rows of the one module trait, run against the real service).
 fs-kernel-module = { version = "0.7.0", registry = "freesynergy", features = ["conformance"] }
-fs-movie-module = { path = "../fs-movie-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
+fs-movie-module = { path = "../fs-movie-module", version = "0.0.2", registry = "freesynergy", features = ["conformance"] }
 tokio = { version = "1", features = ["rt", "net", "sync", "macros"] }
 tempfile = "3"
 serde_json = "1"
