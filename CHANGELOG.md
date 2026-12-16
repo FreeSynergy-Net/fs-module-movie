@@ -4,9 +4,10 @@ Version = tag.
 
 ## 0.0.2
 
-- The empty declaration `catalog/settings.toml` is added: without it the release run of the tag `v0.0.1` failed at packaging, so no program package of 0.0.1 exists. The release caller is in the repo (the 0.0.1 note saying there was none was wrong). No change of behaviour. Written with AI help, Claude Sonnet 5.5.
-
 Working version, only lightly tested, may change.
+
+- The empty declaration `catalog/settings.toml` is added: without it the release run of the tag `v0.0.1` failed at packaging, so no program package of 0.0.1 exists. The release caller is in the repo (the 0.0.1 note saying there was none was wrong). No change of behaviour. Written with AI help, Claude Sonnet 5.5.
+- The CI and release callers use fs-tool-release `cd628b65`.
 
 ## 0.0.1
 
