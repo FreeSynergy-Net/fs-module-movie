@@ -24,3 +24,14 @@ These are the open items for this repo.
 
 Prepared with the help of an AI assistant (Claude).
 - [x] 15.12. Release caller (Windows build + smoke test, model fs-module-group `release.yml`) for movie: the 0.0.1 tag publishes `fs-movie-module` only; the program package of `fs-movie-service` comes with the caller (0.0.2). Done 2026-12-16 (caller present; `catalog/settings.toml` added in 0.0.2).
+- [ ] 21.12. First CI run on the branch head · fmt, clippy, tests and the windows job
+- [ ] 21.12. Full release date where the day is known · Year stays the default
+- [ ] 21.12. Group and organisation credits with roles · Studio, production company, producer, composer and so on as new data rows, no code
+- [ ] 21.12. Movie module cards N1 and N2 · N1 u8 and refused duplicate number; N2 credits scope gathers the whole store
+- [ ] 21.12. Movie module recipe item MV-3 · Movie item MV-3 waits for the module trait round
+- [ ] 21.12. movie.create, movie.edit, movie.delete and credit add and remove · With the expected revision, as in fs-module-document
+- [ ] 21.12. Movies module slice 2 landed, program next · The movies program is the next package; schema.org format marked as unverified (started)
+- [ ] 21.12. Posters and trailers as media objects · Waits for the media variants of fs-kernel-types; foreign data keeps its source licence
+- [ ] 21.12. Reader's language chain · Titles and synopses use a fixed en; use the connection's language chain; German samples
+- [ ] 21.12. Remove the DEV PATCH block · Registry versions once fs-kernel-types 0.1.12 and the 0.7.0 line are tagged
+- [ ] 21.12. Show credits as display names · Director, actor and author values are references; the person module gives the name
