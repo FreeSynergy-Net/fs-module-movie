@@ -1,0 +1,122 @@
+# Source of the Movie module's catalog (`fs-blueprint commands`): the kind Movie as DATA on the object layer, plus the two natives for its credits.
+# Model: fs-module-task (sheet T-1a). Joint row Advisor3 + Advisor2, 22.12.2026: writes come from the object host (fs-kernel-object-host 0.2.0), not from
+# hand-written commands and port methods. DRAFT for the row; the service that replaces the read-only one follows on a second branch.
+# KIND: Movie extends CreativeWork (name, description, date of publication, language, licence come from there); it adds only duration and genre.
+# FACETS (CUT-object-facets): today the allow-list below (records, trash, versions: create, update, delete, restore, history come from the host). At host F3
+# it lists the facets directly (Writable, Trashable, Versioned, ...), like the task sheet.
+# CREDITS: an owned part of the movie (Credit: a person by reference, a role, the part played). Written only through movie.credit-add / movie.credit-remove
+# (natives that call the host; the order of the list is the order of the credits). Group and organisation credits (studio, production company) are a Group
+# or Organization reference and new rows of data/roles.toml: no code. ROLES: the `choices` of the field `role` and of the param `role` are generated
+# from crates/fs-movie-module/data/roles.toml (one row per role there, nowhere else); a choices-from-file key is a card at fs-blueprint.
+# NOT in this module: catalogs from foreign movie databases (import and export, fs-movies), people (module person), posters and trailers (media objects, a card).
+module = "movie"
+contract = "movie"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["movies"]
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
+
+[[kinds]]
+kind = "movies"
+object = "Movie"
+extends = ["CreativeWork"]
+names = "name"
+label = "movie.movie"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+old_keys = [
+  { word = "create", key = "movie.create" },
+  { word = "update", key = "movie.edit" },
+  { word = "delete", key = "movie.delete" },
+]
+# delete of a movie is the person's act and needs the revision the person saw (tighten-only)
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "movie.ask.delete" },
+]
+field = [
+  { name = "duration", basic = "duration", label = "movie.duration" },
+  { name = "genre", basic = "keywords", label = "movie.genre" },
+  { name = "credits", basic = "reference", target = "Credit", multiple = true, owned = true, read_only = true, label = "movie.credits" },
+]
+
+[[kinds]]
+kind = "movie-credits"
+object = "Credit"
+names = "role"
+label = "movie.credit"
+sets = []
+# a person in a role on ONE movie; it has NO write words of its own (written only through movie.credit-add / movie.credit-remove). The person is a
+# REFERENCE (a profile of the module person, never a name or any person data); a studio is a Group or Organization reference.
+field = [
+  { name = "person", basic = "reference", target = "Actor", required = true, label = "movie.credit.person" },
+  { name = "role", basic = "choice", choices = ["director", "actor", "writer"], required = true, label = "movie.credit.role" },
+  { name = "character", basic = "text", label = "movie.credit.character" },
+]
+
+[[commands]]
+capability = "movie.credit-add"
+object = "Movie"
+activity = "Add"
+access = "write"
+expect = "required"
+call = "FormSource.invoke"
+label = "movie.cmd.credit-add"
+help = { "topic" = "movie-credit-add", "text" = "movie.help.credit-add" }
+
+[[commands.params]]
+path = "id"
+type = "reference"
+required = true
+order = 1
+label = "movie.param.id"
+hint = "movie.hint.id"
+
+[[commands.params]]
+path = "person"
+type = "reference"
+required = true
+order = 2
+label = "movie.param.person"
+hint = "movie.hint.person"
+
+[[commands.params]]
+path = "role"
+type = "choice"
+required = true
+choices = [{ "value" = "director", "label" = "movie.role.director" }, { "value" = "actor", "label" = "movie.role.actor" }, { "value" = "writer", "label" = "movie.role.writer" }]
+order = 3
+label = "movie.param.role"
+hint = "movie.hint.role"
+
+[[commands.params]]
+path = "character"
+type = "text"
+order = 4
+label = "movie.param.character"
+hint = "movie.hint.character"
+
+[[commands]]
+capability = "movie.credit-remove"
+object = "Movie"
+activity = "Remove"
+access = "write"
+expect = "required"
+call = "FormSource.invoke"
+label = "movie.cmd.credit-remove"
+help = { "topic" = "movie-credit-remove", "text" = "movie.help.credit-remove" }
+
+[[commands.params]]
+path = "id"
+type = "reference"
+required = true
+order = 1
+label = "movie.param.id"
+hint = "movie.hint.id"
+
+[[commands.params]]
+path = "credit"
+type = "reference"
+required = true
+order = 2
+label = "movie.param.credit"
+hint = "movie.hint.credit"
