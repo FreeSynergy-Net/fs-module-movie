@@ -17,7 +17,7 @@ scope = "own-contract"
 form_source_level = 2
 provides = ["movies"]
 commands = []
-host = ">= 0.3"
+host = ">= 0.3.2"
 requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
 
 [[kinds]]
