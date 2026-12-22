@@ -9,7 +9,7 @@ These are the open items for this repo.
 
 ## Open after the first slice
 
-- [ ] Before the first tag (T1, T2): the sheet is served by host `>= 0.3` (0.2.0 has no `owned` sheet key); a kit row against the REAL host: `update` with an added and a removed credit writes both, a stale `expect` writes nothing.
+- [x] Before the first tag (T1, T2): the sheet is served by host `>= 0.3` (0.2.0 has no `owned` sheet key); a kit row against the REAL host: `update` with an added and a removed credit writes both, a stale `expect` writes nothing. (22.12.2026: kit on host 0.3.3 green, 38 rows incl. part.update-adds-removes and part.stale-expect-writes-nothing; host line now >= 0.3.3)
 - [ ] Before the first tag (T3): the 20 sample movies show again through the shipped shelf of the object host (ONE shared card at fs-kernel-object-host, owner C5, with picture, sound and task); the samples stay a read-only set, never seeded into the person's store; no interim seeding code.
 - [ ] Credits resolved to display names: the module person gives the name of a profile; today the `person` column of the credits rows and the `director`, `actor` and `author` values are references (slice 2 made the credits rows of their own).
 - [ ] Group and organisation credits (studio, production company) with their own roles (producer, composer, cinematographer ...): new entries of `data/roles.toml`, no code.
