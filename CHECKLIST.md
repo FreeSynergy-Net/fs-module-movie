@@ -21,7 +21,7 @@ These are the open items for this repo.
 - [ ] Before the first tag (T5): `catalog/forms.json` (the old forms of the read-only service) is decided with C5 and forms: does the host read it, or do the forms come from the sheet.
 - [ ] Upstream card for the module conformance kit: a read-command row (a read command changes nothing, answers by the declared kind, and a read of a `rows` scope that the module does not know is refused with `unknown-scope`), so every module is checked the same way.
 - [ ] Remove the DEV PATCH block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged.
-- [ ] Before the first tag (T4): the release caller, metainfo and semver workflow no longer name the removed binary `fs-movie-service`; a sheet-only module package (no own binary) is built the way the host's package kind says. First CI run on the branch head (fmt, clippy, tests, the windows job).
+- [ ] Before the first tag (T4): the release caller is in library mode (no package) and the semver workflow has no version pin (done 22.12.); metainfo and the package kind for a sheet-only module are still open; a sheet-only module package (no own binary) is built the way the host's package kind says. First CI run on the branch head (fmt, clippy, tests, the windows job).
 
 Prepared with the help of an AI assistant (Claude).
 - [x] 15.12. Release caller (Windows build + smoke test, model fs-module-group `release.yml`) for movie: the 0.0.1 tag publishes `fs-movie-module` only; the program package of `fs-movie-service` comes with the caller (0.0.2). Done 2026-12-16 (caller present; `catalog/settings.toml` added in 0.0.2).

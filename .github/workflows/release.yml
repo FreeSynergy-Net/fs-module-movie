@@ -1,25 +1,25 @@
-# Release of the module `movie` on a version tag (fs-release caller, pinned): ONE arch RPM `fs-module-movie` (kind module).
+# Release of the module `movie` on a version tag. The module has no binary of its own (the object host serves its sheet), so it is released in library mode until the package kind for a sheet-only module exists (checklist T4).
+# Every tag vX.Y.Z creates a GitHub Pre-release whose notes are the section `## X.Y.Z` (or `## <name> X.Y.Z`) of CHANGELOG.md.
+# The run fails (before anything is created) unless tag = Cargo workspace version = non-empty CHANGELOG section.
+# Pin to a full commit SHA of a reviewed state of fs-release (NOT @main); the SHA must contain library mode (bundle 0.0.8 or later).
 name: release
 on:
-  push: { tags: ["v*"] }
+  push:
+    tags: ["v*"]
+
 permissions:
-  actions: read
-  contents: write
-  id-token: write
-  attestations: write
-  packages: write
+  contents: read
+
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@cd628b65b6795c103480b3f87779d9fc53755f20
+    # the called workflow can only have the rights its caller grants; library mode needs contents: write for the release, actions: read for the check run of the tag
+    permissions:
+      actions: read
+      contents: write
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f29ca5f72e2db71de4080b55592eab1ff90bc225
     with:
-      kind: module
-      # `name` is the HOST module name (RPM = fs-module-movie), not the repo name; `binaries` is exactly the one service.
-      name: movie
-      binaries: fs-movie-service
-      cargo-package: fs-movie-service
-      # One binary only (the sample data is data of the module crate, no second binary). Windows is always on (CLAUDE.md section 4): the smoke test starts the binary there.
-      macos: false
-      windows-targets: "x86_64"
-    secrets:
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
+      # binaries stays EMPTY
+      name: fs-module-movie            # release title "<name> <tag>" (default - repository name)
+      # working-directory: "."
+      # dry-run: false
