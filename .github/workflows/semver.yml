@@ -27,4 +27,3 @@ jobs:
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@cd628b65b6795c103480b3f87779d9fc53755f20
         with:
           package: fs-movie-module
-          version: "0.0.2"
