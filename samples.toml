@@ -1,0 +1,290 @@
+# English-only until the CreativeWork basics name/description are line/prose in the blueprint (card at the owner of those basics, noted in CHECKLIST.md); dates are full dates (the date type refuses year-only and year-month). The German texts and the original date precision stay in data/samples.de.toml.
+# The fixed source id of this set: the programs point to it, they ship no copy of their own.
+source = "movie.sample"
+people = ["ada-vance", "bruno-keller", "clara-oyelaran", "dmitri-falk", "elena-marsh", "farid-lindqvist", "greta-holloway", "hugo-barros", "ingrid-solano", "jonas-pell", "katya-brandt", "leon-achterberg", "mira-tolliver", "nils-okafor", "olivia-draper", "pavel-quist", "rosa-whitlock", "samir-venn", "tilda-moreau", "ulrich-zane", "vera-cho", "walt-ferreira", "xenia-rowan", "yusuf-halloran"]
+
+# Sample movies. EVERYTHING here is fictional: no title, person or plot is a claim about a real film or a real person. Import data, TOML
+# (CLAUDE.md section 8). A credit names a person by the key of `people.toml`, the one table of the people; the module holds only the
+# reference (a written-down contact profile). `datePublished` keeps its precision: `"1974"` is a year, `"1974-05"` a month, `"1974-05-12"` a day.
+
+[[movies]]
+id = "movie-glass-orchard"
+name = "The Glass Orchard"
+datePublished = "1974-05-12"
+duration = "PT1H52M"
+genre = "drama, mystery"
+description = "A caretaker finds that the trees of a greenhouse orchard bloom only when someone lies."
+credits = [
+  { role = "director", person = "ada-vance" },
+  { role = "writer", person = "bruno-keller" },
+  { role = "actor", person = "clara-oyelaran", character = "Mara" },
+  { role = "actor", person = "dmitri-falk", character = "The Warden" },
+]
+
+[[movies]]
+id = "movie-last-lighthouse"
+name = "The Last Lighthouse"
+datePublished = "1981-09-01"
+duration = "PT1H38M"
+genre = "adventure, drama"
+description = "Two rivals race to keep the final lamp of a drowned coast burning for one more winter."
+credits = [
+  { role = "director", person = "elena-marsh" },
+  { role = "writer", person = "farid-lindqvist" },
+  { role = "actor", person = "greta-holloway", character = "Ines" },
+  { role = "actor", person = "hugo-barros", character = "Tomas" },
+]
+
+[[movies]]
+id = "movie-paper-moon-river"
+name = "Paper Moon River"
+datePublished = "1966-01-01"
+duration = "PT1H27M"
+genre = "comedy, romance"
+description = "A cut-out moon falls into a river town and everybody wants to take it home."
+credits = [
+  { role = "director", person = "ingrid-solano" },
+  { role = "writer", person = "jonas-pell" },
+  { role = "actor", person = "katya-brandt", character = "Lila" },
+  { role = "actor", person = "leon-achterberg", character = "Mr. Pim" },
+]
+
+[[movies]]
+id = "movie-salt-and-static"
+name = "Salt and Static"
+datePublished = "1992-01-01"
+duration = "PT1H45M"
+genre = "thriller, sci-fi"
+description = "A radio operator hears her own voice in a signal from a decade ahead."
+credits = [
+  { role = "director", person = "mira-tolliver" },
+  { role = "writer", person = "nils-okafor" },
+  { role = "actor", person = "olivia-draper", character = "Rae" },
+  { role = "actor", person = "pavel-quist", character = "Dr. Hale" },
+]
+
+[[movies]]
+id = "movie-seven-bridges"
+name = "Seven Bridges Home"
+datePublished = "1958-01-01"
+duration = "PT2H03M"
+genre = "drama"
+description = "A family walks home across seven bridges, and each one costs them something they carried."
+credits = [
+  { role = "director", person = "rosa-whitlock" },
+  { role = "writer", person = "samir-venn" },
+  { role = "actor", person = "tilda-moreau", character = "Anya" },
+  { role = "actor", person = "ulrich-zane", character = "Bram" },
+]
+
+[[movies]]
+id = "movie-the-quiet-engine"
+name = "The Quiet Engine"
+datePublished = "2003-01-01"
+duration = "PT1H33M"
+genre = "sci-fi, drama"
+description = "A repair robot learns to hum so the village will stop being afraid of the silence."
+credits = [
+  { role = "director", person = "vera-cho" },
+  { role = "writer", person = "walt-ferreira" },
+  { role = "actor", person = "xenia-rowan", character = "Wren" },
+  { role = "actor", person = "yusuf-halloran", character = "Odo" },
+]
+
+[[movies]]
+id = "movie-midnight-ferry"
+name = "Midnight Ferry"
+datePublished = "1977-01-01"
+duration = "PT1H41M"
+genre = "mystery, thriller"
+description = "The last ferry of the night carries one passenger too many."
+credits = [
+  { role = "director", person = "ada-vance" },
+  { role = "writer", person = "elena-marsh" },
+  { role = "actor", person = "bruno-keller", character = "The Pilot" },
+  { role = "actor", person = "katya-brandt", character = "Mrs. Orr" },
+]
+
+[[movies]]
+id = "movie-honey-and-thunder"
+name = "Honey and Thunder"
+datePublished = "1989-01-01"
+duration = "PT1H36M"
+genre = "comedy"
+description = "A beekeeper and a weather forecaster feud over whose fault the storm is."
+credits = [
+  { role = "director", person = "clara-oyelaran" },
+  { role = "writer", person = "dmitri-falk" },
+  { role = "actor", person = "farid-lindqvist", character = "Gus" },
+  { role = "actor", person = "greta-holloway", character = "Nell" },
+]
+
+[[movies]]
+id = "movie-ninth-winter"
+name = "The Ninth Winter"
+datePublished = "2011-01-01"
+duration = "PT1H58M"
+genre = "drama, history"
+description = "A village keeps a diary for nine winters, and the diary starts keeping them."
+credits = [
+  { role = "director", person = "hugo-barros" },
+  { role = "writer", person = "ingrid-solano" },
+  { role = "actor", person = "jonas-pell", character = "Elias" },
+  { role = "actor", person = "leon-achterberg", character = "The Mayor" },
+  { role = "actor", person = "mira-tolliver", character = "Sela" },
+]
+
+[[movies]]
+id = "movie-clockwork-meadow"
+name = "Clockwork Meadow"
+datePublished = "1972-01-01"
+duration = "PT1H22M"
+genre = "fantasy, family"
+description = "Children discover that the meadow behind the school ticks, and that it is running late."
+credits = [
+  { role = "director", person = "nils-okafor" },
+  { role = "writer", person = "olivia-draper" },
+  { role = "actor", person = "pavel-quist", character = "Pip" },
+  { role = "actor", person = "rosa-whitlock", character = "Moth" },
+]
+
+[[movies]]
+id = "movie-red-kite-summer"
+name = "Red Kite Summer"
+datePublished = "1995-01-01"
+duration = "PT1H29M"
+genre = "family, adventure"
+description = "A summer of kite-building turns into a search for the girl who lost the string."
+credits = [
+  { role = "director", person = "samir-venn" },
+  { role = "writer", person = "tilda-moreau" },
+  { role = "actor", person = "ulrich-zane", character = "Kit" },
+  { role = "actor", person = "vera-cho", character = "Dunya" },
+]
+
+[[movies]]
+id = "movie-the-lantern-code"
+name = "The Lantern Code"
+datePublished = "2008-01-01"
+duration = "PT1H49M"
+genre = "mystery"
+description = "A librarian decodes the pattern of lanterns that light up one street each night."
+credits = [
+  { role = "director", person = "walt-ferreira" },
+  { role = "writer", person = "xenia-rowan" },
+  { role = "actor", person = "yusuf-halloran", character = "Ivo" },
+  { role = "actor", person = "ada-vance", character = "Prof. Lind" },
+]
+
+[[movies]]
+id = "movie-small-hours"
+name = "Small Hours"
+datePublished = "2016-01-01"
+duration = "PT1H31M"
+genre = "drama, romance"
+description = "Two night-shift workers share a bench, a thermos and slowly a life."
+credits = [
+  { role = "director", person = "bruno-keller" },
+  { role = "writer", person = "clara-oyelaran" },
+  { role = "actor", person = "dmitri-falk", character = "Marek" },
+  { role = "actor", person = "elena-marsh", character = "Sunny" },
+]
+
+[[movies]]
+id = "movie-the-tin-orchestra"
+name = "The Tin Orchestra"
+datePublished = "1969-01-01"
+duration = "PT1H44M"
+genre = "comedy, musical"
+description = "A town band made of scrap metal enters the one contest it cannot win."
+credits = [
+  { role = "director", person = "farid-lindqvist" },
+  { role = "writer", person = "greta-holloway" },
+  { role = "actor", person = "hugo-barros", character = "Capo" },
+  { role = "actor", person = "ingrid-solano", character = "Fifi" },
+  { role = "actor", person = "jonas-pell", character = "Dum" },
+]
+
+[[movies]]
+id = "movie-winter-without-kings"
+name = "A Winter Without Kings"
+datePublished = "1984-01-01"
+duration = "PT2H12M"
+genre = "history, drama"
+description = "In an invented mountain country, a council argues a whole winter about who should rule."
+credits = [
+  { role = "director", person = "katya-brandt" },
+  { role = "writer", person = "leon-achterberg" },
+  { role = "actor", person = "mira-tolliver", character = "Queen Sorel" },
+  { role = "actor", person = "nils-okafor", character = "Count Vey" },
+]
+
+[[movies]]
+id = "movie-echo-garden"
+name = "Echo Garden"
+datePublished = "2019-01-01"
+duration = "PT1H26M"
+genre = "sci-fi, family"
+description = "A girl plants questions in a garden and the garden answers in other voices."
+credits = [
+  { role = "director", person = "olivia-draper" },
+  { role = "writer", person = "pavel-quist" },
+  { role = "actor", person = "rosa-whitlock", character = "Juno" },
+  { role = "actor", person = "samir-venn", character = "The Gardener" },
+]
+
+[[movies]]
+id = "movie-the-long-way-round"
+name = "The Long Way Round the Hill"
+datePublished = "1963-01-01"
+duration = "PT1H40M"
+genre = "adventure, comedy"
+description = "A postman refuses the shortcut and delivers every letter to the wrong century."
+credits = [
+  { role = "director", person = "tilda-moreau" },
+  { role = "writer", person = "ulrich-zane" },
+  { role = "actor", person = "vera-cho", character = "Hedda" },
+  { role = "actor", person = "walt-ferreira", character = "Postman Oss" },
+]
+
+[[movies]]
+id = "movie-glasshouse-radio"
+name = "Glasshouse Radio"
+datePublished = "2001-01-01"
+duration = "PT1H35M"
+genre = "drama, mystery"
+description = "A pirate station broadcasts from a greenhouse and nobody can find the antenna."
+credits = [
+  { role = "director", person = "xenia-rowan" },
+  { role = "writer", person = "yusuf-halloran" },
+  { role = "actor", person = "ada-vance", character = "DJ Moss" },
+  { role = "actor", person = "bruno-keller", character = "Inspector Kell" },
+]
+
+[[movies]]
+id = "movie-the-borrowed-sea"
+name = "The Borrowed Sea"
+datePublished = "1998-01-01"
+duration = "PT1H54M"
+genre = "fantasy, adventure"
+description = "A desert town borrows the sea for one night and must return it before dawn."
+credits = [
+  { role = "director", person = "clara-oyelaran" },
+  { role = "writer", person = "dmitri-falk" },
+  { role = "actor", person = "elena-marsh", character = "Captain Idris" },
+  { role = "actor", person = "farid-lindqvist", character = "Salt" },
+]
+
+[[movies]]
+id = "movie-the-thirteenth-door"
+name = "The Thirteenth Door"
+datePublished = "1987-01-01"
+duration = "PT1H37M"
+genre = "thriller, fantasy"
+description = "A building has twelve doors on its plan and a thirteenth that only opens inward."
+credits = [
+  { role = "director", person = "greta-holloway" },
+  { role = "writer", person = "hugo-barros" },
+  { role = "actor", person = "ingrid-solano", character = "Noor" },
+  { role = "actor", person = "jonas-pell", character = "The Surveyor" },
+]

@@ -47,9 +47,9 @@ names = "role"
 label = "movie.credit"
 sets = []
 # a person in a role on ONE movie; it has NO write words of its own (written with its movie). The person is a
-# REFERENCE (a profile of the module person, never a name or any person data); a studio is a Group or Organization reference.
+# REFERENCE (a profile of the module person, never a name or any person data); a studio credit (Group or Organization) waits for the host card on sample people.
 field = [
-  { name = "person", basic = "reference", target = "Actor", required = true, label = "movie.credit.person" },
+  { name = "person", basic = "reference", target = "Person", required = true, label = "movie.credit.person" },
   { name = "role", basic = "choice", choices = ["director", "actor", "writer"], required = true, label = "movie.credit.role" },
   { name = "character", basic = "text", label = "movie.credit.character" },
 ]
