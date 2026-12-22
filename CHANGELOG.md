@@ -2,6 +2,14 @@
 
 Version = tag.
 
+## 0.1.0
+
+Working version, only lightly tested, may change.
+
+- Removed: the crate `fs-movie-module` (it only carried the sheet text and the data files by `include_str!`): the module is a data package now, `catalog/commands.json` is generated at package time by `fs-blueprint` from `commands.toml` and is not committed (module data mode, stop rule 3). The data files moved from `crates/fs-movie-module/data/` to `data/`. The crate is not published again; nothing else depended on it (checked: the program fs-movies, the tool catalog and the host tests).
+- The release caller builds a sheet package (kind module, no binary); the semver workflow is gone with the crate (the sheet compatibility check `fs-blueprint commands --compare` takes its place).
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.0.3
 
 Working version, only lightly tested, may change.

@@ -7,7 +7,7 @@
 # CREDITS: an owned part of the movie (Credit: a person by reference, a role, the part played). No rule needs another record, so no natives (C11, host
 # unit.rs): an `update` of the movie writes its credit list in the same batch, one undo unit; the order of the list is the order of the credits. Group and organisation credits (studio, production company) are a Group
 # or Organization reference and new rows of data/roles.toml: no code. ROLES: the `choices` of the field `role` and of the param `role` are generated
-# from crates/fs-movie-module/data/roles.toml (one row per role there, nowhere else); a choices-from-file key is a card at fs-blueprint.
+# from data/roles.toml (one row per role there, nowhere else); a choices-from-file key is a card at fs-blueprint.
 # NOT in this module: catalogs from foreign movie databases (import and export, fs-movies), people (module person), posters and trailers (media objects, a card).
 module = "movie"
 contract = "movie"

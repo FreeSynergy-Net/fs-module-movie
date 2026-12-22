@@ -4,7 +4,7 @@ The movie module: a movie is a kind of the base kind CreativeWork, and a credit 
 
 ## Status
 
-The module is a sheet (`commands.toml`): the kind `Movie` (extends `CreativeWork`; duration and genres on top) with its owned part `Credit` (a role entry that holds a reference to a person, never a name). The object host serves its write words (create, update, delete, restore, purge) from the generated catalog (`catalog/commands.json`); credits are written with their movie by `update`. The module has no code of its own. The roles are data (`crates/fs-movie-module/data/roles.toml`).
+The module is a sheet (`commands.toml`): the kind `Movie` (extends `CreativeWork`; duration and genres on top) with its owned part `Credit` (a role entry that holds a reference to a person, never a name). The object host serves its write words (create, update, delete, restore, purge) from the generated catalog (`catalog/commands.json`); credits are written with their movie by `update`. The module has no code of its own. The roles are data (`data/roles.toml`).
 
 Working version, only lightly tested, may change. The 20 sample movies (`data/samples.toml`, fictional, a read-only set) come back when the host ships sample records. Until then the list is empty. The read commands `movie.list`, `movie.get` and `movie.open` of 0.0.2 are gone: the forms `rows` and `single-record` are the read way.
 

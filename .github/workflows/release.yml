@@ -18,8 +18,7 @@ jobs:
       contents: write
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@f29ca5f72e2db71de4080b55592eab1ff90bc225
     with:
-      kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
-      # binaries stays EMPTY
-      name: fs-module-movie            # release title "<name> <tag>" (default - repository name)
+      kind: module                   # module data mode: a sheet module has no binary (binaries stays EMPTY), commands.toml + metainfo.xml, no Cargo.toml
+      name: movie                    # the host module name; the package is fs-module-movie
       # working-directory: "."
       # dry-run: false
