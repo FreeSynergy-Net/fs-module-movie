@@ -9,8 +9,8 @@ These are the open items for this repo.
 
 ## Open after the first slice
 
-- [ ] `movie.create`, `movie.edit` and `movie.delete`, and the commands to add and remove a credit (with the expected revision, as in fs-module-document).
-- [ ] Store over fs-objects (crate `fs-movie-store`, a second implementation of the port `Movies`, run by the conformance kit); the service runs on the memory store seeded with the samples until then.
+- [ ] The Movie sheet on the object host (22.12.2026): create, update, delete, restore and purge come from the host, credits are written by `update` (owned part). Open: run it on the host (0.2.0 has no binary yet and no `owned` sheet key; host 0.3.0 of C5), a kit row: update with an added and a removed credit writes both, a stale expect writes nothing.
+- [ ] Sample movies through the shipped shelf of the object host (ONE shared card at fs-kernel-object-host, owner C5, with picture, sound and task): the 20 samples come back as a read-only set; before the first tag on this line the samples show again. No interim seeding code.
 - [ ] Credits resolved to display names: the module person gives the name of a profile; today the `person` column of the credits rows and the `director`, `actor` and `author` values are references (slice 2 made the credits rows of their own).
 - [ ] Group and organisation credits (studio, production company) with their own roles (producer, composer, cinematographer ...): new entries of `data/roles.toml`, no code.
 - [x] The release date keeps its precision: `datePublished` is a year, a month or a day (ISO 8601 reduced precision), a year stays a year (2026-12-14, slice 2).
@@ -20,7 +20,7 @@ These are the open items for this repo.
 - [ ] K1 before the tag, BLOCKED on the interfaces owner: the 24 sample people (slug, display name, n = 0x40..0x57, see REPORT-slice2) move to the sample set of fs-person-directory (`sample()`, `sample_ref(n)`, `sample_name`; after the 0.7.0 tag, confirm the id range); then delete the `name` column of `data/people.toml` (the movie samples already point at the ids).
 - [ ] Upstream card for the module conformance kit: a read-command row (a read command changes nothing, answers by the declared kind, and a read of a `rows` scope that the module does not know is refused with `unknown-scope`), so every module is checked the same way.
 - [ ] Remove the DEV PATCH block of Cargo.toml and take registry versions once fs-kernel-types 0.1.12 (the base kinds) and the 0.7.0 line are tagged.
-- [ ] First CI run on the branch head (fmt, clippy, tests, the windows job).
+- [ ] First CI run on the branch head (fmt, clippy, tests, the windows job). The release caller, metainfo and semver workflow still name the removed service binary `fs-movie-service`: a sheet-only module package (no own binary, `host >= 0.2`) changes them before the first tag.
 
 Prepared with the help of an AI assistant (Claude).
 - [x] 15.12. Release caller (Windows build + smoke test, model fs-module-group `release.yml`) for movie: the 0.0.1 tag publishes `fs-movie-module` only; the program package of `fs-movie-service` comes with the caller (0.0.2). Done 2026-12-16 (caller present; `catalog/settings.toml` added in 0.0.2).

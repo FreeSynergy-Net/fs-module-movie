@@ -4,12 +4,13 @@ The movie module: a movie is a kind of the base kind CreativeWork, and a credit 
 
 ## Status
 
-First slice (read only): the kinds `Movie` (extends `CreativeWork`; duration and genres on top) and `Credit` (a role entry that holds a reference to a person), the roles as data (director, actor, writer), the port `Movies` with a memory store and its conformance kit, twenty fictional sample movies as TOML data (source id `movie.sample`), and the service `fs-movie-service` (forms `rows@1.0.0` for movies and, by scope, for credits, and `single-record@1.2.0`; the release date keeps its precision; commands `movie.list`, `movie.get`, `movie.open`). Working version, only lightly tested, may change. Open items: CHECKLIST.md. Design and the schema.org mapping: DESIGN.md.
+The module is a sheet (`commands.toml`): the kind `Movie` (extends `CreativeWork`; duration and genres on top) with its owned part `Credit` (a role entry that holds a reference to a person, never a name). The object host serves its write words (create, update, delete, restore, purge) from the generated catalog (`catalog/commands.json`); credits are written with their movie by `update`. The module has no code of its own. The roles are data (`crates/fs-movie-module/data/roles.toml`).
+
+Working version, only lightly tested, may change. The 20 sample movies (`data/samples.toml`, fictional, a read-only set) come back when the host ships sample records. Until then the list is empty. The read commands `movie.list`, `movie.get` and `movie.open` of 0.0.2 are gone: the forms `rows` and `single-record` are the read way.
 
 | crate | what |
 |---|---|
-| `fs-movie-module` | kinds, roles, values, port, memory store, samples (`data/`), conformance kit |
-| `fs-movie-service` | `ModuleCore` adapter, forms, catalog, texts, composition root |
+| `fs-movie-module` | the catalog, the roles and the samples as data, and the tests that read them |
 
 ## Part of FreeSynergy
 

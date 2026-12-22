@@ -2,6 +2,15 @@
 
 Version = tag.
 
+## 0.0.3
+
+Working version, only lightly tested, may change.
+
+- The module is a sheet (`commands.toml`) served by the object host: the kind `Movie` (a CreativeWork, with duration and genres) and its owned part `Credit` (a person by reference, a role from the table `data/roles.toml`, the part played). The service, the port, the memory store and the conformance kit of 0.0.2 are gone: the module has no code of its own.
+- Changed (behaviour): `movie.list`, `movie.get` and `movie.open` are gone (the host has no word for them; the forms `rows` and `single-record` are the read way). The write words create, update, delete, restore and purge are new. Credits are written with their movie by `update`.
+- Changed (behaviour): the 20 sample movies are not served until the host ships sample records (a card at the host); the data stays in `data/`.
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.0.2
 
 Working version, only lightly tested, may change.

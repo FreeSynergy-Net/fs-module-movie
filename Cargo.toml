@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-movie-module", "crates/fs-movie-service"]
+members = ["crates/fs-movie-module"]
 
 [workspace.package]
-version = "0.0.2"
+version = "0.0.3"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-movie"
 edition = "2024"
