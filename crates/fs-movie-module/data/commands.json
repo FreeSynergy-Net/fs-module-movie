@@ -4,7 +4,7 @@
   "contract_version": "0.1.0",
   "form_source_level": 2,
   "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
-  "host": ">= 0.2",
+  "host": ">= 0.3",
   "kinds": [
     {
       "extends": [
