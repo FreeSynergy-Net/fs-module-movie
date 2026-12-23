@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Removed: the build files a data package does not use (`.cargo/config.toml`, `.config/nextest.toml`, `.fs-rules.toml`); the repo has no Cargo, no test run and no Rust rules to check (AI-assisted by Claude Sonnet 5.5).
+
 ## 0.1.0
 
 Working version, only lightly tested, may change.
