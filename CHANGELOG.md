@@ -4,8 +4,6 @@ Version = tag.
 
 ## Unreleased
 
-- Removed: the build files a data package does not use (`.cargo/config.toml`, `.config/nextest.toml`, `.fs-rules.toml`); the repo has no Cargo, no test run and no Rust rules to check (AI-assisted by Claude Sonnet 5.5).
-
 ## 0.1.0
 
 Working version, only lightly tested, may change.
@@ -13,6 +11,8 @@ Working version, only lightly tested, may change.
 - Removed: the crate `fs-movie-module` (it only carried the sheet text and the data files by `include_str!`): the module is a data package now, `catalog/commands.json` is generated at package time by `fs-blueprint` from `commands.toml` and is not committed (module data mode, stop rule 3). The data files moved from `crates/fs-movie-module/data/` to `data/`. The crate is not published again; nothing else depended on it (checked: the program fs-movies, the tool catalog and the host tests).
 - The release caller builds a sheet package (kind module, no binary); the semver workflow is gone with the crate (the sheet compatibility check `fs-blueprint commands --compare` takes its place).
 - Changed (behaviour): a credit names a PERSON (`Credit.person` targets Person; a studio credit waits for the host card on sample people). The 20 sample movies sit in `samples.toml` at the package root in the host's shape, English-only with full dates until the CreativeWork basics `name`/`description` are line/prose (the German originals stay in `data/samples.de.toml`).
+- Removed: the build files a data package does not use (`.cargo/config.toml`, `.config/nextest.toml`, `.fs-rules.toml`); the repo has no Cargo, no test run and no Rust rules to check (AI-assisted by Claude Sonnet 5.5).
+- Fixed: `metainfo.xml` named the provided contract `movie@0.0.1`; it names `movie@0.1.0`, the contract version of the sheet.
 - Written with AI help, Claude Sonnet 5.5.
 
 ## 0.0.3

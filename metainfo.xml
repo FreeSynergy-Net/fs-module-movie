@@ -11,7 +11,7 @@
   </description>
   <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-movie</url>
   <custom>
-    <value key="fs:provides">movie@0.0.1</value>
+    <value key="fs:provides">movie@0.1.0</value>
     <value key="fs:needs">person@~0.7.0</value>
   </custom>
   <releases>
